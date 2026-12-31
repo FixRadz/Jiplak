@@ -5,12 +5,10 @@
 <title>Jiplak</title>
 <meta name="description" content="Alat AR drawing di browser: jiplak gambar ke kertas lewat kamera HP, dengan grid, mode garis, dan angka yang presisi.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#23318f">
+<meta name="theme-color" content="#eceeef">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Gabarito:wght@600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -18,15 +16,18 @@
 <main id="home">
   <section class="hero">
     <div class="wrap">
-      <div>
-        <h1>Jiplak gambar apa saja ke kertas</h1>
-        <p>Taruh HP di atas kertas, ikuti garis di layar. Gambarmu tetap di HP, tidak diunggah ke mana pun.</p>
-        <div class="row">
-          <button class="main" data-act="add">Tambah gambar</button>
-          <button class="ghost" id="resume" data-act="resume" hidden>Lanjutkan yang terakhir</button>
+      <div class="brand"><i></i>Jiplak</div>
+      <div class="two">
+        <div>
+          <h1>Layar jadi garis. Kertas jadi gambar.</h1>
+          <p>Taruh HP di atas kertas, lalu ikuti garisnya. Gambarmu tetap di HP, tidak diunggah ke mana pun.</p>
+          <div class="row">
+            <button class="main" data-act="add">Tambah gambar</button>
+            <button class="ghost" id="resume" data-act="resume" hidden>Lanjutkan</button>
+          </div>
         </div>
+        <div id="art" role="img" aria-label="Gambar kucing pensil dipindai menjadi garis merah"></div>
       </div>
-      <svg id="art" viewBox="0 0 520 440" role="img" aria-label="HP menampilkan garis merah di atas gambar kucing pada kertas"></svg>
     </div>
   </section>
 
@@ -68,21 +69,20 @@
   </div>
 
   <header id="top">
-    <button data-act="back" aria-label="Kembali ke beranda">Beranda</button>
+    <button class="ic" data-act="back" aria-label="Kembali ke beranda"><svg class="i" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
     <span id="title"></span>
-    <button data-act="undo" id="undo">Urungkan</button>
+    <button class="ic" data-act="undo" id="undo" aria-label="Urungkan"><svg class="i" viewBox="0 0 24 24"><path d="M8 5 4 9l4 4M4 9h10a5.500 5.500 0 0 1 0 11h-4"/></svg></button>
     <button data-act="camera" id="camBtn" class="main">Nyalakan kamera</button>
   </header>
   <div id="msg" role="status" hidden></div>
 
   <div id="bottom">
     <div id="stepper" hidden>
-      <button data-act="prev" aria-label="Sebelumnya">Sebelumnya</button>
+      <button data-act="prev" aria-label="Sebelumnya"><svg class="i" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
       <span id="stepText"></span>
       <button data-act="next" class="main">Berikutnya</button>
     </div>
-    <div id="panel"></div>
-    <nav id="tabs"></nav>
+    <div id="card"><div id="panel"></div><nav id="tabs"></nav></div>
   </div>
 
   <div id="locked" hidden>

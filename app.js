@@ -44,7 +44,9 @@ async function addFiles(files) {
   else if (full) ask('<b>Tidak bisa disimpan</b><span>Penyimpanan browser penuh atau mode penyamaran aktif. Gambarnya bisa dipakai sekarang, tapi hilang setelah halaman ditutup.</span><button>Mengerti</button>');
   else if (fresh.length === 1) openDraw(fresh[0]);
 }
-const I = { star: '<svg viewBox="0 0 24 24"><path d="m12 3 2.8 5.8 6.2.9-4.500 4.400 1.100 6.300L12 17.400 6.400 20.400l1.100-6.300L3 9.700l6.200-.9z"/></svg>', more: '<svg viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.500"/></svg>' };
+const I = { star: '<svg class="i" viewBox="0 0 24 24"><path d="m12 3 2.8 5.8 6.2.9-4.500 4.400 1.100 6.300L12 17.400 6.400 20.400l1.100-6.300L3 9.700l6.200-.9z"/></svg>', more: '<svg class="i" viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.500"/></svg>' };
+const ICO = { tampil: 'M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4', posisi: 'M12 3v18M3 12h18M9.500 5.500 12 3l2.500 2.500M9.500 18.500 12 21l2.500-2.500M5.500 9.500 3 12l2.500 2.500M18.500 9.500 21 12l-2.500 2.500', grid: 'M4 4h16v16H4zM12 4v16M4 12h16', layar: 'M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5', kunci: 'M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3' };
+const ico = k => `<svg class="i" viewBox="0 0 24 24"><path d="${ICO[k]}"/></svg>`;
 function renderLib() {
   const F = ['Semua', 'Favorit', ...Object.values(TYPES), 'Contoh'], q = $('q').value.trim().toLowerCase();
   $('chips').innerHTML = F.map(f => `<button data-f="${f}" aria-pressed="${f === filter}">${f}</button>`).join('');
@@ -210,7 +212,7 @@ function loupe(x, y) {
   c.hidden = false; c.classList.toggle('r', x < vw() / 2);
   g.fillStyle = stream || frozen ? '#000' : '#f7f7f4'; g.fillRect(0, 0, 260, 260);
   if (w) { const k = Math.min(vw() / w, vh() / h), [a, b] = toWorld(x, y), z = 6 * view.z * z0; g.drawImage(v, 130 - (a + w * k / 2) * z, 130 - (b + h * k / 2) * z, w * k * z, h * k * z); }
-  for (const [col, lw] of [['#000', 5], ['#ffc531', 2]]) { g.strokeStyle = col; g.lineWidth = lw; g.beginPath(); g.moveTo(130, 60); g.lineTo(130, 200); g.moveTo(60, 130); g.lineTo(200, 130); g.stroke(); }
+  for (const [col, lw] of [['#000', 5], ['#ff5a1f', 2]]) { g.strokeStyle = col; g.lineWidth = lw; g.beginPath(); g.moveTo(130, 60); g.lineTo(130, 200); g.moveTo(60, 130); g.lineTo(200, 130); g.stroke(); }
 }
 function order(p) { // urut: kiri atas, kanan atas, kanan bawah, kiri bawah
   const cx = p.reduce((a, b) => a + b[0], 0) / 4, cy = p.reduce((a, b) => a + b[1], 0) / 4;
@@ -226,7 +228,7 @@ function endTap() {
   if (!convex(q)) { dots(); panel(); return say('Titiknya belum membentuk kotak. Coba tap ulang di 4 sudut.'); }
   markT = 0; mark(); markT = 0; S[quadKey()] = q;
   if (S.grid !== 'shift') { S.pos = 'paper'; const land = dist(q[0], q[1]) > dist(q[1], q[2]) * 1.02; if (land !== S.land && S.size !== 'Persegi') { S.land = land; S.paper = fit(...sheet(), .92); } }
-  say('Pas. Geser titik kuning kalau perlu dirapikan.'); render(); panel(); save();
+  say('Pas. Geser titik oranye kalau perlu dirapikan.'); render(); panel(); save();
 }
 
 /* ---------- Sentuhan ---------- */
@@ -281,7 +283,7 @@ stage.onpointerup = up; stage.onpointercancel = up;
 /* ---------- Panel ---------- */
 const nums = {};
 const num = (id, label, min, max, step, unit, get, set, slide = true) => { nums[id] = { min, max, step, get, set };
-  return `<div class="num" data-n="${id}"><label for="n-${id}">${label}</label><button data-d="-1" aria-label="${label} kurang">−</button><div><input type="number" inputmode="decimal" id="n-${id}" min="${min}" max="${max}" step="${step}"><em>${unit}</em></div><button data-d="1" aria-label="${label} tambah">+</button>${slide ? `<input type="range" aria-label="${label}" min="${min}" max="${max}" step="${step}">` : ''}</div>`; };
+  return `<div class="num${slide ? '' : ' half'}" data-n="${id}"><label for="n-${id}">${label}</label><button data-d="-1" aria-label="${label} kurang">−</button><div><input type="number" inputmode="decimal" id="n-${id}" min="${min}" max="${max}" step="${step}"><em>${unit}</em></div><button data-d="1" aria-label="${label} tambah">+</button>${slide ? `<input type="range" aria-label="${label}" min="${min}" max="${max}" step="${step}">` : ''}</div>`; };
 const seg = (k, o) => `<div class="seg">${Object.entries(o).map(([v, t]) => `<button data-set="${k}" data-v="${v}" aria-pressed="${S[k] === v}">${t}</button>`).join('')}</div>`;
 const tog = (k, t) => `<button data-tog="${k}" aria-pressed="${!!S[k]}">${t}</button>`;
 const btn = (a, t, c = '') => `<button data-act="${a}" class="${c}">${t}</button>`;
@@ -325,11 +327,11 @@ function panel() {
       + '<p class="tip">Di tab ini, geser atau cubit layar untuk melihat bagian kecil. Posisi gambar di kertas tidak berubah.</p>';
   }
   $('panel').innerHTML = h;
-  $('tabs').innerHTML = Object.entries({ tampil: 'Tampilan', posisi: 'Posisi', grid: 'Grid', layar: 'Layar' }).map(([k, t]) => `<button data-tab="${k}" aria-pressed="${tab === k}">${t}</button>`).join('') + '<button class="lock" data-act="lock">Kunci</button>';
+  $('tabs').innerHTML = Object.entries({ tampil: 'Tampilan', posisi: 'Posisi', grid: 'Grid', layar: 'Layar' }).map(([k, t]) => `<button data-tab="${k}" aria-pressed="${tab === k}">${ico(k)}${t}</button>`).join('') + `<button class="lock" data-act="lock">${ico('kunci')}Kunci</button>`;
   $('undo').disabled = !undo.length; sync(); layout();
 }
 function sync(except) {
-  for (const id in nums) { const el = $('n-' + id); if (!el) continue; const v = nums[id].get(); if (el !== except) el.value = v; const r = el.closest('.num').querySelector('[type=range]'); if (r && r !== except) r.value = v; }
+  for (const id in nums) { const el = $('n-' + id); if (!el) continue; const v = nums[id].get(); if (el !== except) el.value = v; const r = el.closest('.num').querySelector('[type=range]'); if (r) { if (r !== except) r.value = v; r.style.setProperty('--p', (v - r.min) / (r.max - r.min) * 100 + '%'); } }
   if ($('cm')) { const p = place(); $('cm').textContent = inPaper() ? `Di kertas ${S.size}: sekitar ${cm(p.w / MM)} × ${cm(p.h / MM)} cm.` : 'px di sini ukuran layar. Tap 4 sudut kertas supaya ukurannya mengikuti kertas.'; }
 }
 function reGrid() { S.step = 0; S.cellq = null; paint(); const [a, b] = sheet(), t = $('gtip'); if (t) t.textContent = t.textContent.replace(/[\d,]+ × [\d,]+ cm/, `${cm(a / MM / S.cols)} × ${cm(b / MM / S.rows)} cm`); }
@@ -359,7 +361,7 @@ pn.addEventListener('click', e => {
   if (d.tog) { mark(); S[d.tog] = !S[d.tog]; if (d.tog === 'staged') S.step = 0; if (d.tog === 'keep' || d.tog === 'flip') render(); else analyse(); panel(); save(); }
   if (d.c) { mark(); S.color = d.c; paint(); panel(); save(); }
 });
-$('tabs').onclick = e => { const t = e.target.dataset.tab; if (t) { tapping = null; say(''); tab = tab === t ? '' : t; panel(); } };
+$('tabs').onclick = e => { const t = e.target.closest('button')?.dataset.tab; if (t) { tapping = null; say(''); tab = tab === t ? '' : t; panel(); } };
 
 /* ---------- Langkah, kunci, kedip ---------- */
 const STAGE = ['garis besar', 'detail sedang', 'detail halus'];
@@ -375,7 +377,7 @@ function step(d) {
   if (S.grid === 'shift') say('Geser kertas sampai kotaknya pas dengan bingkai biru.');
 }
 function setLock(v) {
-  locked = v; $('draw').classList.toggle('locked', v); $('locked').hidden = !v; $('top').hidden = v; $('panel').hidden = v; $('tabs').hidden = v; ptr.clear(); dot = null; holding = false; showPic(); $('loupe').hidden = true;
+  locked = v; $('draw').classList.toggle('locked', v); $('locked').hidden = !v; $('top').hidden = v; $('card').hidden = v; ptr.clear(); dot = null; holding = false; showPic(); $('loupe').hidden = true;
   if (S) { render(); layout(); }
 }
 const showPic = () => $('pic').classList.toggle('off', holding || blinkOff);
@@ -411,7 +413,7 @@ async function startCam(id) {
 }
 function killCam() { const s = stream; stream = null; s?.getTracks().forEach(t => t.stop()); $('cam').srcObject = null; }
 function stopCam() { camReq++; killCam(); wake?.release?.().catch(() => {}); wake = null; if (S) syncCam(); }
-function syncCam() { $('draw').classList.toggle('nocam', !stream && !frozen); $('camBtn').textContent = stream ? 'Matikan' : 'Nyalakan kamera'; $('camBtn').classList.toggle('main', !stream); }
+function syncCam() { $('draw').classList.toggle('nocam', !stream && !frozen); $('camBtn').textContent = stream ? 'Matikan kamera' : 'Nyalakan kamera'; $('camBtn').classList.toggle('main', !stream); }
 async function keepAwake() { try { wake = await navigator.wakeLock?.request('screen'); } catch {} }
 document.addEventListener('visibilitychange', () => { if (document.hidden || !stream) return; keepAwake(); const t = stream.getVideoTracks()[0]; if (t.readyState === 'ended') startCam(lens); else $('cam').play().catch(() => {}); });
 const tune = c => stream.getVideoTracks()[0].applyConstraints({ advanced: [c] });
@@ -440,11 +442,8 @@ let lastW = 0; addEventListener('resize', () => { if (!S) return; const w = vw()
 $('cam').addEventListener('loadedmetadata', layout); $('cam').addEventListener('resize', layout);
 
 /* ---------- Mulai ---------- */
-const cat = SAMPLES[0].body, art = c => `<g fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" transform="translate(98 34) scale(.86)">${cat.replaceAll('fill="#111"', `fill="${c}"`)}</g>`;
-$('art').innerHTML = `<defs><clipPath id="ph"><rect x="188" y="60" width="172" height="262" rx="8"/></clipPath></defs>
-  <g transform="rotate(-5 260 220)"><path d="M84 26h360l16 440H76z" fill="#17226b"/><path d="M76 14h360v440H76z" fill="#fff"/><g opacity=".5">${art('#6d7391')}</g>
-  <rect x="178" y="42" width="200" height="306" rx="24" fill="#0b0d1c" opacity=".25"/><rect x="174" y="34" width="200" height="306" rx="24" fill="#0b0d1c"/><g clip-path="url(#ph)"><path d="M180 50h190v280H180z" fill="#f4f5fb"/>${art('#e5262b')}<path d="M188 150h172M188 236h172M274 60v262" stroke="#1668ff" stroke-width="1.500" opacity=".6"/></g><circle cx="274" cy="48" r="4" fill="#39406f"/></g>
-  <g transform="translate(398 300) rotate(38)"><path d="M0 0 14-34h24L52 0z" fill="#f3d3a2" transform="translate(-26 0) rotate(180 26 0)"/><path d="M-26 0h52v-230h-52z" fill="#ffc531"/><path d="M8 0h18v-230H8z" fill="#e0a312"/><path d="M-7 25 0 40 7 25z" fill="#23318f"/></g>`;
+const art = c => `<svg viewBox="0 0 400 368" class="${c ? 'hot' : ''}" aria-hidden="true"><g fill="none" stroke="${c || '#aab0b4'}" stroke-width="${c ? 4.5 : 3}" stroke-linecap="round" stroke-linejoin="round" transform="translate(36 0) scale(.82)">${SAMPLES[0].body.replaceAll('fill="#111"', `fill="${c || '#aab0b4'}"`)}</g></svg>`;
+$('art').innerHTML = art('') + art('#ff5a1f') + '<i class="scan"></i><svg viewBox="0 0 400 368" aria-hidden="true"><path d="M24 58V38q0-14 14-14h20M342 24h20q14 0 14 14v20M376 310v20q0 14-14 14h-20M58 344H38q-14 0-14-14v-20" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round"/></svg>';
 if (location.hash) history.replaceState(null, '', location.pathname);
 renderLib();
 tx('readonly', s => s.getAll()).then(r => { items = r.sort((a, b) => b.at - a.at); renderLib(); }).catch(() => {});

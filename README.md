@@ -18,6 +18,7 @@ Kamera hanya jalan lewat https. Cloudflare sudah mengaturnya otomatis.
 | `app.js` | Koleksi, kamera, sentuhan, grid, dan panel |
 | `engine.js` | Garis, arsiran, hapus putih, dan perspektif |
 | `samples.js` | Gambar contoh |
+| `geist.woff2` | Font Geist (lisensi di `geist-LICENSE.txt`) |
 | `_headers` | Izin kamera dan cache untuk Cloudflare |
 
 Foto disimpan di IndexedDB dan pengaturan di localStorage pada perangkat pengguna. Tidak ada server.
