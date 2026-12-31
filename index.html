@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Jiplak</title>
+<meta name="description" content="Alat AR drawing di browser: jiplak gambar ke kertas lewat kamera HP, dengan grid, mode garis, dan angka yang presisi.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#23318f">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Gabarito:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main id="home">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Jiplak gambar apa saja ke kertas</h1>
+        <p>Taruh HP di atas kertas, ikuti garis di layar. Gambarmu tetap di HP, tidak diunggah ke mana pun.</p>
+        <div class="row">
+          <button class="main" data-act="add">Tambah gambar</button>
+          <button class="ghost" id="resume" data-act="resume" hidden>Lanjutkan yang terakhir</button>
+        </div>
+      </div>
+      <svg id="art" viewBox="0 0 520 440" role="img" aria-label="HP menampilkan garis merah di atas gambar kucing pada kertas"></svg>
+    </div>
+  </section>
+
+  <section class="lib">
+    <div class="wrap">
+      <h2>Koleksi</h2>
+      <div class="tools">
+        <input type="search" id="q" placeholder="Cari nama gambar" aria-label="Cari nama gambar">
+        <div class="chips" id="chips"></div>
+      </div>
+      <div id="grid"></div>
+      <p class="note">Koleksi tersimpan di browser ini saja. Kalau data browser dihapus, koleksinya ikut hilang, jadi simpan juga file aslinya di galeri.</p>
+    </div>
+  </section>
+
+  <section class="how">
+    <div class="wrap">
+      <h2>Biar tidak kepotong dan tidak meleset</h2>
+      <ol>
+        <li><b>Tinggikan HP</b>Pasang di penyangga yang kokoh, sekitar 30 sampai 40 cm di atas kertas, sampai semua sudut kertas terlihat.</li>
+        <li><b>Tap 4 sudut kertas</b>Gambar otomatis mengikuti ukuran dan kemiringan kertas. Kalau HP kesenggol, tap ulang saja.</li>
+        <li><b>Kunci, lalu tekan Berikutnya</b>Gambar per kotak atau per tahap. HP dan kertas tidak perlu disentuh lagi.</li>
+        <li><b>Kertas besar?</b>Pilih grid "Geser kertas". Buat garis kotak tipis di kertas, lalu paskan tiap kotak ke layar.</li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<div id="draw" hidden>
+  <div id="stage">
+    <div id="world">
+      <video id="cam" playsinline muted autoplay></video>
+      <canvas id="frozen" hidden></canvas>
+      <canvas id="pic"></canvas>
+      <canvas id="lines"></canvas>
+    </div>
+    <div id="dots"></div>
+    <canvas id="loupe" width="260" height="260" hidden></canvas>
+  </div>
+
+  <header id="top">
+    <button data-act="back" aria-label="Kembali ke beranda">Beranda</button>
+    <span id="title"></span>
+    <button data-act="undo" id="undo">Urungkan</button>
+    <button data-act="camera" id="camBtn" class="main">Nyalakan kamera</button>
+  </header>
+  <div id="msg" role="status" hidden></div>
+
+  <div id="bottom">
+    <div id="stepper" hidden>
+      <button data-act="prev" aria-label="Sebelumnya">Sebelumnya</button>
+      <span id="stepText"></span>
+      <button data-act="next" class="main">Berikutnya</button>
+    </div>
+    <div id="panel"></div>
+    <nav id="tabs"></nav>
+  </div>
+
+  <div id="locked" hidden>
+    <button id="hide">Tahan: sembunyikan</button>
+    <button id="unlock"><i></i><span>Tahan 1 detik: buka kunci</span></button>
+  </div>
+</div>
+
+<dialog id="dlg"><form method="dialog"></form></dialog>
+<input type="file" id="file" accept="image/*" multiple hidden>
+
+<script src="engine.js"></script>
+<script src="samples.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
